@@ -11,10 +11,11 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#07060a">
+<meta property="og:image" content="https://renatomatosbr-portaadomnia.github.io/marca/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%237b3fe4' stroke-width='4'/%3E%3Cpath d='M32 10 L49 46 M32 10 L15 46 M21.5 34 H42.5' fill='none' stroke='%23d4af37' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Michroma&display=swap" rel="stylesheet">
+<link rel="icon" href="marca/favicon.png">
 <style>
 /* =========================================================
    PORTA AD OMNIA — identidade: preto, roxo e dourado
@@ -25,7 +26,8 @@
   --ouro:#d4af37; --ouro-claro:#f3e2a0; --ouro-escuro:#9c7a1e;
   --texto:#f2eee6; --texto-2:#a9a3b5; --linha:rgba(212,175,55,.22); --linha-2:rgba(242,238,230,.1);
   --gradiente-ouro:linear-gradient(100deg,#9c7a1e 0%,#d4af37 30%,#f3e2a0 50%,#d4af37 70%,#9c7a1e 100%);
-  --titulo:"Cormorant Garamond", Georgia, serif;
+  --titulo:"Sora", "Manrope", system-ui, sans-serif;
+  --ident:"Michroma", "Sora", system-ui, sans-serif;
   --corpo:"Manrope", system-ui, sans-serif;
   --marca:"Sora", "Manrope", system-ui, sans-serif;
   --raio:16px;
@@ -55,7 +57,7 @@ main,header,footer{position:relative;z-index:1}
 /* textos */
 .selo{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ouro);margin-bottom:20px}
 .selo::before{content:"";width:34px;height:1px;background:var(--gradiente-ouro)}
-.h2{font-family:var(--titulo);font-weight:600;font-size:clamp(42px,6vw,80px);line-height:1;margin:0 0 20px;letter-spacing:-.01em}
+.h2{font-family:var(--titulo);font-weight:700;font-size:clamp(36px,5vw,68px);line-height:1.04;margin:0 0 20px;letter-spacing:-.025em}
 .ouro{background:var(--gradiente-ouro);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 6s linear infinite}
 @keyframes brilho{from{background-position:120% 0}to{background-position:-120% 0}}
 .lead{color:var(--texto-2);max-width:58ch;margin:0;font-size:clamp(16px,1.4vw,19px)}
@@ -71,10 +73,7 @@ main,header,footer{position:relative;z-index:1}
 
 /* ---------- abertura: a porta se abre ---------- */
 .abertura{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--preto);pointer-events:none}
-.abertura__marca{display:grid;justify-items:center;gap:22px}
-.abertura__marca svg{width:110px;height:110px;overflow:visible}
-.abertura__nome{font-family:var(--marca);font-weight:800;font-size:clamp(20px,3vw,28px);letter-spacing:.36em;color:var(--ouro);white-space:nowrap}
-.abertura__nome em{font-style:normal;font-weight:600;color:var(--texto-2);letter-spacing:.3em}
+.abertura__logo{width:min(86vw,760px);height:auto;mix-blend-mode:screen}
 .sem-js .abertura{display:none}
 
 /* ---------- topo ---------- */
@@ -82,7 +81,9 @@ main,header,footer{position:relative;z-index:1}
 .topo.rolou{background:rgba(7,6,10,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--linha-2)}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
 .marca{display:flex;align-items:center;gap:12px;text-decoration:none}
-.marca__nome{display:block;white-space:nowrap;font-family:var(--marca);font-weight:800;font-size:19px;letter-spacing:.16em;animation:brilho 8s linear infinite;line-height:1;background:var(--gradiente-ouro);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.marca__icone{height:40px;width:auto}
+.marca__nome b{font-weight:400;-webkit-text-fill-color:#8b5cf6;color:#8b5cf6}
+.marca__nome{display:block;white-space:nowrap;font-family:var(--ident);font-weight:400;font-size:17px;letter-spacing:.14em;animation:brilho 8s linear infinite;line-height:1;background:var(--gradiente-ouro);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .marca svg{width:34px;height:34px}
 .marca small{display:block;font-family:var(--corpo);font-size:10px;letter-spacing:.24em;color:var(--texto-2);margin-top:5px}
 .menu{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:600}
@@ -91,11 +92,11 @@ main,header,footer{position:relative;z-index:1}
 .menu .btn{padding:11px 20px;color:var(--texto)}
 @media (max-width:900px){.menu a:not(.btn){display:none}}
 .menu .btn{white-space:nowrap}
-@media (max-width:520px){.marca__nome{font-size:14px;letter-spacing:.12em}.marca small{display:none}.marca svg{width:28px;height:28px}.menu .btn{padding:9px 14px;font-size:13px}}
+@media (max-width:520px){.marca__nome{font-size:12px;letter-spacing:.08em}.marca__icone{height:32px}.marca small{display:none}.marca svg{width:28px;height:28px}.menu .btn{padding:9px 14px;font-size:13px}}
 
 /* ---------- hero ---------- */
 .hero{min-height:100svh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:clamp(20px,4vw,60px);padding-top:110px;padding-bottom:60px}
-.hero h1{font-family:var(--titulo);font-weight:600;font-size:clamp(52px,7.4vw,108px);line-height:.98;margin:0 0 26px;letter-spacing:-.015em}
+.hero h1{font-family:var(--titulo);font-weight:700;font-size:clamp(44px,6.2vw,92px);line-height:1;margin:0 0 26px;letter-spacing:-.035em}
 .hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em}
 .hero h1 .l > span{display:inline-block}
 .hero__texto{color:var(--texto-2);font-size:clamp(17px,1.5vw,20px);max-width:46ch;margin:0 0 34px}
@@ -103,22 +104,19 @@ main,header,footer{position:relative;z-index:1}
 .hero__fatos{display:flex;gap:clamp(20px,4vw,48px);margin-top:54px;flex-wrap:wrap}
 .fato b{display:block;font-family:var(--titulo);font-size:clamp(34px,3.4vw,46px);line-height:1;font-weight:600}
 .fato > span{font-size:13px;color:var(--texto-2)}
-.emblema{position:relative;aspect-ratio:1;width:min(100%,460px);margin-inline:auto;display:grid;place-items:center;will-change:transform}
-.emblema__brilho{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle,rgba(76,29,149,.75),rgba(30,6,69,.4) 45%,rgba(20,3,46,0) 72%);filter:blur(12px)}
+.emblema{position:relative;width:min(100%,640px);margin-inline:auto;aspect-ratio:936/420;display:grid;place-items:center}
+.emblema__brilho{position:absolute;left:30%;right:30%;top:10%;bottom:10%;border-radius:50%;background:radial-gradient(circle,rgba(76,29,149,.7),rgba(30,6,69,.35) 50%,rgba(20,3,46,0) 72%);filter:blur(14px)}
+.emblema__porta{position:relative;width:100%;height:auto;filter:drop-shadow(0 0 30px rgba(109,40,217,.35))}
 .camada{will-change:transform}
-.emblema__anel{position:absolute;inset:0;width:100%;height:100%}
-.emblema__anel text{font-family:var(--marca);font-weight:600;font-size:15px;letter-spacing:.32em;fill:rgba(212,175,55,.75)}
-.emblema__marca{position:absolute;left:24%;top:24%;width:52%;height:52%;overflow:visible;filter:drop-shadow(0 0 26px rgba(76,29,149,.85))}
-.emblema__a{filter:drop-shadow(0 18px 24px rgba(0,0,0,.7)) drop-shadow(0 0 18px rgba(212,175,55,.25))}
 .chip{position:absolute;display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:13px;font-weight:600;padding:10px 14px;border-radius:14px;background:rgba(23,20,31,.72);border:1px solid var(--linha-2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
 .chip b{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:8px;background:rgba(212,175,55,.14);color:var(--ouro);font-size:12px}
-.chip--1{left:-6%;top:16%}.chip--2{right:-8%;top:44%}.chip--3{left:2%;bottom:10%}
-@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:96px;gap:8px}.emblema{width:min(62%,250px);order:-1;margin-bottom:4px}.chip{display:none}}
+.chip--1{left:4%;top:-4%}.chip--2{right:0;top:62%}.chip--3{left:8%;bottom:-8%}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:96px;gap:8px}.emblema{width:100%;margin:0 0 4px;order:-1}.chip{display:none}}
 
 /* ---------- faixa de ramos ---------- */
 .faixa{border-block:1px solid var(--linha-2);padding:22px 0;overflow:hidden;background:var(--preto-2)}
 .faixa__trilho{display:flex;width:max-content}
-.faixa span{font-family:var(--titulo);font-style:italic;font-size:clamp(26px,3vw,38px);padding-inline:30px;white-space:nowrap;color:var(--texto-2)}
+.faixa span{font-family:var(--ident);font-size:clamp(18px,2vw,26px)!important;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(26px,3vw,38px);padding-inline:30px;white-space:nowrap;color:var(--texto-2)}
 .faixa span::after{content:"✦";font-style:normal;font-size:.5em;color:var(--ouro);margin-left:60px;vertical-align:middle}
 
 /* ---------- serviços ---------- */
@@ -261,7 +259,7 @@ main,header,footer{position:relative;z-index:1}
 .retrato{position:relative;aspect-ratio:4/5;width:min(100%,380px);margin-inline:auto}
 .retrato__arco{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#3a1d6e,#120c1d 70%);border:1px solid var(--linha)}
 .retrato__arco img{width:100%;height:100%;object-fit:cover}
-.retrato__iniciais{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--titulo);font-size:120px;font-weight:600}
+.retrato__iniciais{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--ident);font-size:84px}
 .retrato__moldura{position:absolute;inset:-14px;border-radius:32px;border:1px solid var(--ouro);opacity:.5}
 .sobre p{color:var(--texto-2);margin:0 0 18px;max-width:60ch}
 .sobre p strong{color:var(--texto)}
@@ -300,8 +298,9 @@ main,header,footer{position:relative;z-index:1}
 /* ---------- rodapé ---------- */
 .rodape{padding:70px 0 40px;border-top:1px solid var(--linha-2);margin-top:clamp(90px,12vw,150px)}
 .rodape__topo{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
-.rodape__logo{width:min(100%,420px);height:auto;margin:0 0 18px -10px}
-.rodape__lema{font-family:var(--titulo);font-style:italic;font-size:clamp(30px,4vw,52px);line-height:1.05;margin:0;max-width:16ch}
+.rodape__logo{width:min(100%,460px);height:auto;margin:0 0 14px -16px}
+.rodape__lema{font-family:var(--ident);font-size:clamp(12px,1.2vw,15px);letter-spacing:.5em;color:var(--roxo-claro);margin:6px 0 0;text-transform:uppercase}
+.rodape__tag{font-family:var(--ident);font-size:11px;letter-spacing:.22em;color:var(--ouro);margin:0;text-transform:uppercase}
 .rodape__base{display:flex;justify-content:space-between;gap:12px 30px;flex-wrap:wrap;margin-top:50px;font-size:13px;color:var(--texto-2)}
 @media (max-width:640px){.rodape{padding-bottom:110px}}
 
@@ -359,10 +358,7 @@ window.PAO = {
 </script>
 
 <div class="abertura" aria-hidden="true">
-  <div class="abertura__marca">
-    <svg viewBox="0 0 64 64"><circle class="ab-o" cx="32" cy="32" r="27" fill="none" stroke="#7b3fe4" stroke-width="2.4"/><path class="ab-a" d="M12 47 L32 6.5 L52 47 M19.6 33 H44.4" fill="none" stroke="#d4af37" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span class="abertura__nome">PORTA <em>AD OMNIA</em></span>
-  </div>
+  <img class="abertura__logo" src="marca/logo-principal.jpg" alt="" width="1296" height="530">
 </div>
 <div class="luz" aria-hidden="true"></div>
 <div class="grao" aria-hidden="true"></div>
@@ -370,8 +366,8 @@ window.PAO = {
 <header class="topo">
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="Porta Ad Omnia, início">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-      <span class="marca__nome">PORTA AD OMNIA</span>
+      <img class="marca__icone" src="marca/icone.webp" alt="" width="250" height="300">
+      <span class="marca__nome">PORTA <b>AD</b> OMNIA</span>
     </a>
     <nav class="menu" aria-label="Seções">
       <a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#monte">Monte seu site</a><a href="#sobre">Sobre</a>
@@ -384,7 +380,7 @@ window.PAO = {
   <!-- HERO -->
   <section class="wrap hero" aria-labelledby="t-hero">
     <div>
-      <div class="selo">Sites para pequenos negócios</div>
+      <div class="selo">Sites · Inteligência de mercado · Soluções digitais</div>
       <h1 id="t-hero"><span class="l"><span>Sua porta para</span></span><span class="l"><span>vender mais</span></span><span class="l"><span class="ouro">na internet.</span></span></h1>
       <p class="hero__texto">Sites bonitos, rápidos no celular e feitos para transformar visita em cliente. Atendimento presencial em Campinas e região, online em todo o Brasil.</p>
       <div class="hero__cta">
@@ -399,17 +395,7 @@ window.PAO = {
     </div>
     <div class="emblema" aria-hidden="true">
       <div class="emblema__brilho camada" data-prof="10"></div>
-      <svg class="emblema__anel camada" data-prof="18" viewBox="0 0 400 400">
-        <defs><path id="anel-txt" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0"/></defs>
-        <text><textPath href="#anel-txt">PORTA · AD · OMNIA · SITES QUE VENDEM · PORTA · AD · OMNIA · SITES QUE VENDEM ·</textPath></text>
-      </svg>
-      <svg class="emblema__marca camada" data-prof="30" viewBox="0 0 64 64">
-        <circle class="em-o" cx="32" cy="32" r="27" fill="none" stroke="url(#lg-roxo2)" stroke-width="3.4"/>
-      </svg>
-      <svg class="emblema__marca emblema__a camada" data-prof="55" viewBox="0 0 64 64">
-        <path d="M32 6 L53.5 49 H44.6 L40.7 41 H23.3 L19.4 49 H10.5 Z M32 20.5 L26.3 34 H37.7 Z" fill="url(#lg-metal)" fill-rule="evenodd" filter="url(#lg-escovado)"/>
-        <path class="em-a" d="M32 6 L53.5 49 H44.6 L40.7 41 H23.3 L19.4 49 H10.5 Z M32 20.5 L26.3 34 H37.7 Z" fill="none" stroke="#fff4cc" stroke-width=".4" stroke-opacity=".7"/>
-      </svg>
+      <img class="emblema__porta camada" data-prof="34" src="marca/porta.webp" alt="" width="936" height="293">
       <div class="chip chip--1"><b>✓</b> Pedido chegou no WhatsApp</div>
       <div class="chip chip--2"><b>Pix</b> Sinal recebido</div>
       <div class="chip chip--3"><b>14h</b> Novo agendamento</div>
@@ -602,8 +588,8 @@ window.PAO = {
 <footer class="rodape">
   <div class="wrap">
     <div class="rodape__topo">
-      <div><img class="rodape__logo" src="marca/padom.svg" alt="PAdOm · Porta Ad Omnia" width="640" height="260" loading="lazy"><p class="rodape__lema"><span class="ouro">Porta ad omnia.</span> Uma porta para tudo.</p></div>
-      <a class="marca" href="#inicio" aria-label="Voltar ao início"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg><span class="marca__nome">PORTA AD OMNIA</span></a>
+      <div><img class="rodape__logo" src="marca/padom.webp" alt="PAdOm · Porta Ad Omnia" width="1020" height="410" loading="lazy"><p class="rodape__tag">Sites · Inteligência de mercado · Soluções digitais</p><p class="rodape__lema">Uma porta para tudo</p></div>
+      <a class="marca" href="#inicio" aria-label="Voltar ao início"><img class="marca__icone" src="marca/icone.webp" alt="" width="250" height="300" loading="lazy"><span class="marca__nome">PORTA <b>AD</b> OMNIA</span></a>
     </div>
     <div class="rodape__base"><span>© <span data-ano></span> Porta Ad Omnia · Campinas, SP</span><span>Atendimento presencial em Campinas e região · online em todo o Brasil</span></div>
   </div>
@@ -854,35 +840,28 @@ window.PAO = {
   const lx = gsap.quickTo(luz, "x", { duration: 1.2, ease: "power3" }), ly = gsap.quickTo(luz, "y", { duration: 1.2, ease: "power3" });
   addEventListener("pointermove", e => { lx(e.clientX); ly(e.clientY); });
 
-  // abertura: o monograma se desenha e a cortina sobe
-  ["ab-o","ab-a","em-o","em-a"].forEach(c => { const el = $("." + c); const L = el.getTotalLength(); gsap.set(el, { strokeDasharray: L, strokeDashoffset: L }); });
+  // abertura: o logo acende e a cortina sobe
   const tl = gsap.timeline();
-  tl.to(".ab-o", { strokeDashoffset: 0, duration: .9, ease: "power2.inOut" })
-    .to(".ab-a", { strokeDashoffset: 0, duration: .8, ease: "power2.inOut" }, "-=.4")
-    .from(".abertura__nome", { opacity: 0, letterSpacing: ".6em", duration: .7, ease: "power2.out" }, "-=.5")
-    .to(".abertura", { clipPath: "inset(0 0 100% 0)", duration: .9, ease: "expo.inOut" }, "+=.25")
+  tl.fromTo(".abertura__logo", { opacity: 0, scale: .92, filter: "brightness(.3)" }, { opacity: 1, scale: 1, filter: "brightness(1.15)", duration: 1.2, ease: "power2.out" })
+    .to(".abertura__logo", { filter: "brightness(1)", duration: .4 })
+    .to(".abertura", { clipPath: "inset(0 0 100% 0)", duration: .9, ease: "expo.inOut" }, "+=.3")
     .set(".abertura", { display: "none" })
     .from(".hero h1 .l > span", { yPercent: 110, duration: 1.1, ease: "expo.out", stagger: .1 }, "-=.45")
     .from(".hero .selo, .hero__texto, .hero__cta > *, .fato", { y: 24, opacity: 0, duration: .8, stagger: .06, ease: "power3.out" }, "-=.8")
-    .to(".em-o", { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, "-=1.1")
-    .to(".em-a", { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }, "-=.8")
-    .from(".emblema__a", { scale: .6, opacity: 0, duration: 1.2, ease: "expo.out", transformOrigin: "50% 50%" }, "-=1")
-    .from(".emblema__anel", { opacity: 0, scale: .9, duration: 1.2, ease: "expo.out" }, "-=1.4")
+    .from(".emblema__porta", { opacity: 0, scale: .94, duration: 1.4, ease: "expo.out" }, "-=1.1")
     .from(".chip", { y: 30, opacity: 0, duration: .8, stagger: .15, ease: "back.out(1.6)" }, "-=.8");
   gsap.set(".abertura", { clipPath: "inset(0 0 0% 0)" });
   $$("[data-conta]").forEach(e => { const alvo = Number(e.dataset.conta), o = { v: 0 }; tl.to(o, { v: alvo, duration: 1.4, ease: "power2.out", onUpdate: () => e.textContent = Math.round(o.v) }, "-=1.4"); });
 
-  // anel de texto gira; chips flutuam; emblema inclina com o cursor
-  gsap.to(".emblema__anel", { rotate: 360, duration: 40, ease: "none", repeat: -1, transformOrigin: "50% 50%" });
+  // a luz da porta pulsa; chips flutuam; paralaxe em camadas (mouse e rolagem)
+  gsap.to(".emblema__brilho", { opacity: .55, scale: 1.08, duration: 2.8, ease: "sine.inOut", repeat: -1, yoyo: true });
   $$(".chip").forEach((c, i) => gsap.to(c, { y: i % 2 ? 10 : -10, duration: 2.6 + i * .4, ease: "sine.inOut", repeat: -1, yoyo: true }));
-  // paralaxe: cada camada se move numa profundidade diferente (mouse e rolagem)
   $$(".emblema .camada").forEach(c => {
     const d = Number(c.dataset.prof);
     const qx = gsap.quickTo(c, "x", { duration: 1, ease: "power3" }), qy = gsap.quickTo(c, "y", { duration: 1, ease: "power3" });
     addEventListener("pointermove", e => { qx((e.clientX / innerWidth - .5) * d); qy((e.clientY / innerHeight - .5) * d); });
-    gsap.to(c, { yPercent: -d * .5, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.to(c, { yPercent: -d * .4, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
   });
-  if (matchMedia("(hover: none)").matches) $$(".emblema .camada").forEach(c => { const d = Number(c.dataset.prof); gsap.to(c, { x: d * .4, y: -d * .3, duration: 4, ease: "sine.inOut", repeat: -1, yoyo: true }); });
 
   // faixa
   const loop = gsap.fromTo("[data-faixa]", { xPercent: 0 }, { xPercent: -25, duration: 40, ease: "none", repeat: -1 });
