@@ -293,6 +293,8 @@ main,header,footer{position:relative;z-index:1}
 .form label{font-size:13px;font-weight:700;color:var(--texto-2)}
 .form input,.form select,.form textarea{width:100%;background:rgba(7,6,10,.6);border:1px solid var(--linha-2);border-radius:12px;color:var(--texto);padding:14px;font:inherit;font-size:15px}
 .form textarea{min-height:110px;resize:vertical}
+.form__aviso{margin:4px 0 0;font-size:14px;border-radius:12px;padding:12px 14px;background:rgba(212,175,55,.08);border:1px solid var(--linha)}
+.form__aviso a{color:var(--ouro-claro)}
 .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--ouro)}
 
 /* ---------- rodapé ---------- */
@@ -331,8 +333,13 @@ main,header,footer{position:relative;z-index:1}
 window.PAO = {
   nome: "Renato Barreto",
   marca: "Porta Ad Omnia",
-  whatsapp: "",
-  email: "",
+  whatsapp: "5511985763692",
+  whatsappVisivel: "(11) 98576-3692",
+  email: "",          // e-mail mostrado no site (vazio = não mostra)
+  // formulário: envia por e-mail (FormSubmit). O destino fica só aqui no código, não aparece na página.
+  // Depois da ativação, trocar o endereço pelo código que o FormSubmit enviar, para esconder o e-mail também do código.
+  formulario: "https://formsubmit.co/ajax/renatomatosbr@gmail.com",
+  assuntoFormulario: "Proposta de venda de site",
   instagram: "",      // @ da marca, sem o @
   linkedin: "",       // endereço completo do perfil
   foto: "",           // ex.: "img/renato.jpg"
@@ -575,10 +582,13 @@ window.PAO = {
         </div>
         <form class="form" data-form>
           <div><label for="f-nome">Seu nome</label><input id="f-nome" autocomplete="name" required placeholder="Como posso te chamar?"></div>
+          <div><label for="f-contato">Seu WhatsApp ou e-mail</label><input id="f-contato" autocomplete="tel" required placeholder="Para eu te responder"></div>
           <div><label for="f-negocio">Seu negócio</label><input id="f-negocio" placeholder="Nome e ramo (ex.: confeitaria)"></div>
           <div><label for="f-interesse">Interesse</label><select id="f-interesse"></select></div>
           <div><label for="f-msg">Mensagem</label><textarea id="f-msg" placeholder="O que você gostaria que o site fizesse?"></textarea></div>
-          <button class="btn btn--ouro magnetico" type="submit"><svg aria-hidden="true"><use href="#i-zap"/></svg> Enviar</button>
+          <input type="text" name="_honey" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true" data-mel>
+          <button class="btn btn--ouro magnetico" type="submit" data-enviar><svg aria-hidden="true"><use href="#i-mail"/></svg> Enviar proposta</button>
+          <p class="form__aviso" data-form-aviso role="status" hidden></p>
         </form>
       </div>
     </div>
@@ -792,7 +802,7 @@ window.PAO = {
 
   /* ---------- contato ---------- */
   const canais = [];
-  if (C.whatsapp) canais.push({ href: `https://wa.me/${C.whatsapp}`, icone: "i-zap", titulo: "WhatsApp", sub: "Resposta mais rápida" });
+  if (C.whatsapp) canais.push({ href: `https://wa.me/${C.whatsapp}?text=${encodeURIComponent("Olá, Renato! Vi o site da Porta Ad Omnia e quero saber mais sobre um site para o meu negócio.")}`, icone: "i-zap", titulo: "WhatsApp " + (C.whatsappVisivel || ""), sub: "Resposta mais rápida" });
   if (C.email) canais.push({ href: `mailto:${C.email}`, icone: "i-mail", titulo: "E-mail", sub: C.email });
   if (C.instagram) canais.push({ href: `https://www.instagram.com/${C.instagram}/`, icone: "i-ig", titulo: "Instagram", sub: "@" + C.instagram });
   if (C.linkedin) canais.push({ href: C.linkedin, icone: "i-in", titulo: "LinkedIn", sub: C.nome });
@@ -802,10 +812,26 @@ window.PAO = {
     : `<div class="canal" style="cursor:default"><svg aria-hidden="true"><use href="#${c.icone}"/></svg><span><b>${esc(c.titulo)}</b><span>${esc(c.sub)}</span></span></div>`).join("");
   $("#f-interesse").innerHTML = C.planos.map(p => `<option>${esc(p.nome)}</option>`).join("") + `<option>Ainda não sei</option>`;
   $$("[data-assunto]").forEach(a => a.addEventListener("click", () => { $("#f-interesse").value = a.dataset.assunto; }));
-  $("[data-form]").addEventListener("submit", e => {
+  $("[data-form]").addEventListener("submit", async e => {
     e.preventDefault();
-    const nome = $("#f-nome").value.trim(), neg = $("#f-negocio").value.trim(), int = $("#f-interesse").value, msg = $("#f-msg").value.trim();
-    contatar([`Olá, ${C.nome.split(" ")[0]}! Meu nome é ${nome}.`, neg && `Negócio: ${neg}`, `Interesse: ${int}`, msg && `\n${msg}`].filter(Boolean).join("\n"), int);
+    const nome = $("#f-nome").value.trim(), contato = $("#f-contato").value.trim(), neg = $("#f-negocio").value.trim(), int = $("#f-interesse").value, msg = $("#f-msg").value.trim();
+    const textoZap = [`Olá, ${C.nome.split(" ")[0]}! Meu nome é ${nome}.`, neg && `Negócio: ${neg}`, `Interesse: ${int}`, msg && `\n${msg}`].filter(Boolean).join("\n");
+    const aviso = $("[data-form-aviso]"), botao = $("[data-enviar]");
+    if ($("[data-mel]").value) return;                       // robô preencheu o campo escondido
+    if (!C.formulario){ contatar(textoZap, int); return; }
+    botao.disabled = true; botao.lastChild.textContent = " Enviando…";
+    try {
+      const r = await fetch(C.formulario, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ _subject: `${C.assuntoFormulario} · ${nome}`, _template: "table", _captcha: "false",
+          Nome: nome, Contato: contato, "Negócio": neg || "(não informado)", Interesse: int, Mensagem: msg || "(sem mensagem)", Origem: location.href }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.success === "false" || j.success === false) throw new Error(j.message || "falha");
+      e.target.reset();
+      aviso.innerHTML = `Recebido, ${esc(nome)}! Eu respondo em breve. Se preferir, <a href="https://wa.me/${C.whatsapp}?text=${encodeURIComponent(textoZap)}" target="_blank" rel="noopener">fale agora pelo WhatsApp</a>.`;
+    } catch (err) {
+      aviso.innerHTML = `Não consegui enviar agora. <a href="https://wa.me/${C.whatsapp}?text=${encodeURIComponent(textoZap)}" target="_blank" rel="noopener">Envie pelo WhatsApp</a>, que eu respondo rapidinho.`;
+    }
+    aviso.hidden = false; botao.disabled = false; botao.lastChild.textContent = " Enviar proposta";
   });
 
   /* ---------- faixa ---------- */
