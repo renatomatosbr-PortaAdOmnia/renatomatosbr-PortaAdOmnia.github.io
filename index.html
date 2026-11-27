@@ -82,7 +82,7 @@ main,header,footer{position:relative;z-index:1}
 .topo.rolou{background:rgba(7,6,10,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--linha-2)}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
 .marca{display:flex;align-items:center;gap:12px;text-decoration:none}
-.marca__nome{display:block;font-family:var(--marca);font-weight:800;font-size:22px;letter-spacing:.2em;line-height:1;background:var(--gradiente-ouro);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.marca__nome{display:block;white-space:nowrap;font-family:var(--marca);font-weight:800;font-size:19px;letter-spacing:.16em;animation:brilho 8s linear infinite;line-height:1;background:var(--gradiente-ouro);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .marca svg{width:34px;height:34px}
 .marca small{display:block;font-family:var(--corpo);font-size:10px;letter-spacing:.24em;color:var(--texto-2);margin-top:5px}
 .menu{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:600}
@@ -91,7 +91,7 @@ main,header,footer{position:relative;z-index:1}
 .menu .btn{padding:11px 20px;color:var(--texto)}
 @media (max-width:900px){.menu a:not(.btn){display:none}}
 .menu .btn{white-space:nowrap}
-@media (max-width:520px){.marca__nome{font-size:18px;letter-spacing:.16em}.marca small{display:none}.marca svg{width:28px;height:28px}.menu .btn{padding:9px 14px;font-size:13px}}
+@media (max-width:520px){.marca__nome{font-size:14px;letter-spacing:.12em}.marca small{display:none}.marca svg{width:28px;height:28px}.menu .btn{padding:9px 14px;font-size:13px}}
 
 /* ---------- hero ---------- */
 .hero{min-height:100svh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:clamp(20px,4vw,60px);padding-top:110px;padding-bottom:60px}
@@ -104,10 +104,12 @@ main,header,footer{position:relative;z-index:1}
 .fato b{display:block;font-family:var(--titulo);font-size:clamp(34px,3.4vw,46px);line-height:1;font-weight:600}
 .fato > span{font-size:13px;color:var(--texto-2)}
 .emblema{position:relative;aspect-ratio:1;width:min(100%,460px);margin-inline:auto;display:grid;place-items:center;will-change:transform}
-.emblema__brilho{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(123,63,228,.55),rgba(123,63,228,0) 70%);filter:blur(10px)}
+.emblema__brilho{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle,rgba(76,29,149,.75),rgba(30,6,69,.4) 45%,rgba(20,3,46,0) 72%);filter:blur(12px)}
+.camada{will-change:transform}
 .emblema__anel{position:absolute;inset:0;width:100%;height:100%}
 .emblema__anel text{font-family:var(--marca);font-weight:600;font-size:15px;letter-spacing:.32em;fill:rgba(212,175,55,.75)}
-.emblema__marca{position:relative;width:52%;height:52%;overflow:visible;filter:drop-shadow(0 0 24px rgba(123,63,228,.55))}
+.emblema__marca{position:absolute;left:24%;top:24%;width:52%;height:52%;overflow:visible;filter:drop-shadow(0 0 26px rgba(76,29,149,.85))}
+.emblema__a{filter:drop-shadow(0 18px 24px rgba(0,0,0,.7)) drop-shadow(0 0 18px rgba(212,175,55,.25))}
 .chip{position:absolute;display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:13px;font-weight:600;padding:10px 14px;border-radius:14px;background:rgba(23,20,31,.72);border:1px solid var(--linha-2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
 .chip b{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:8px;background:rgba(212,175,55,.14);color:var(--ouro);font-size:12px}
 .chip--1{left:-6%;top:16%}.chip--2{right:-8%;top:44%}.chip--3{left:2%;bottom:10%}
@@ -152,7 +154,7 @@ main,header,footer{position:relative;z-index:1}
 
 /* ---------- portfólio ---------- */
 .port{display:grid;grid-template-columns:320px 1fr;gap:clamp(24px,4vw,60px);margin-top:56px;align-items:center}
-@media (max-width:980px){.port{grid-template-columns:1fr}}
+@media (max-width:980px){.port{grid-template-columns:1fr}.palco{order:-1}}
 .port__lista{display:grid;gap:10px}
 .proj{text-align:left;border:1px solid var(--linha-2);border-radius:14px;padding:16px 18px;background:transparent;cursor:pointer;transition:border-color .25s,background .25s}
 .proj:hover{border-color:var(--linha)}
@@ -164,18 +166,18 @@ main,header,footer{position:relative;z-index:1}
 .palco{position:relative;height:clamp(380px,46vw,560px)}
 .note{position:absolute;left:0;top:0;width:84%;aspect-ratio:16/10.4;border-radius:14px;background:#1c1925;border:1px solid rgba(255,255,255,.12);padding:3.2% 1.4% 1.4%;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(212,175,55,.08)}
 .note::before{content:"";position:absolute;top:1.2%;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#333}
-.cel{position:absolute;right:0;bottom:0;width:24%;aspect-ratio:9/19.5;border-radius:28px;background:#0c0b10;border:1px solid rgba(255,255,255,.16);padding:3.5%;box-shadow:0 40px 80px -20px rgba(0,0,0,.95),0 0 40px -10px rgba(123,63,228,.5)}
+.cel{position:absolute;right:0;bottom:0;width:27%;aspect-ratio:9/19.5;border-radius:12% / 5.6%;background:#0c0b10;border:1px solid rgba(255,255,255,.16);padding:2.6%;box-shadow:0 40px 80px -20px rgba(0,0,0,.95),0 0 40px -10px rgba(123,63,228,.5)}
 .tela{position:relative;width:100%;height:100%;overflow:hidden;border-radius:8px;background:#fff}
-.cel .tela{border-radius:20px}
+.cel .tela{border-radius:10% / 4.6%}
 .tela iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}
 .tela__capa{position:absolute;inset:0;display:grid;place-items:center;background:var(--preto-2);color:var(--texto-2);font-size:13px}
 .palco__abrir{position:absolute;left:0;bottom:0;display:flex;gap:10px;flex-wrap:wrap}
-@media (max-width:640px){.note{width:100%}.cel{width:32%}.palco{height:auto;aspect-ratio:1/1.05}}
+@media (max-width:640px){.palco{height:auto;aspect-ratio:auto;display:grid;place-items:center}.note{display:none}.cel{position:relative;width:min(72vw,300px)}}
 .aviso-conceito{font-size:13px;color:var(--texto-2);margin-top:14px}
 
 /* ---------- monte seu site ---------- */
 .monte{display:grid;grid-template-columns:1fr 380px;gap:clamp(24px,4vw,64px);margin-top:56px;align-items:start}
-@media (max-width:980px){.monte{grid-template-columns:1fr}.mini{position:static;order:-1}.mini__cel{max-width:250px}}
+@media (max-width:980px){.monte{grid-template-columns:1fr}.mini{position:static;order:-1}.mini__cel{max-width:min(78vw,290px)}}
 .grupo{border-top:1px solid var(--linha-2);padding:22px 0}
 .grupo h3{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--texto-2);margin:0 0 14px}
 .opcoes{display:flex;flex-wrap:wrap;gap:8px}
@@ -189,18 +191,26 @@ main,header,footer{position:relative;z-index:1}
 .marcar input:checked::after{content:"";width:10px;height:6px;border:2.5px solid #1a1306;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
 .marcar small{display:block;color:var(--texto-2);font-size:13px}
 .mini{position:sticky;top:100px}
-.mini__cel{width:100%;max-width:320px;margin-inline:auto;aspect-ratio:9/17;border-radius:34px;background:#0c0b10;border:1px solid rgba(255,255,255,.16);padding:12px;box-shadow:0 40px 80px -24px rgba(0,0,0,.9),0 0 60px -18px rgba(123,63,228,.6)}
-.mini__tela{height:100%;border-radius:24px;overflow:hidden;background:var(--m-fundo);color:var(--m-texto);display:flex;flex-direction:column;transition:background .5s,color .5s}
-.mini__topo{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 0;font-size:11px;font-weight:700;opacity:.8}
+.mini__cel{width:100%;max-width:300px;margin-inline:auto;aspect-ratio:9/19.5;border-radius:42px;background:#0c0b10;border:1px solid rgba(255,255,255,.16);padding:12px;box-shadow:0 40px 80px -24px rgba(0,0,0,.9),0 0 60px -18px rgba(123,63,228,.6)}
+.mini__tela{height:100%;border-radius:32px;overflow:hidden;background:var(--m-fundo);color:var(--m-texto);display:flex;flex-direction:column;transition:background .5s,color .5s}
+.mini__topo{display:flex;justify-content:space-between;align-items:center;padding:30px 18px 0;font-size:11px;font-weight:700;opacity:.8}
 .mini__hero{margin:14px;border-radius:16px;padding:22px 16px;background:var(--m-cor);color:var(--m-sobre);transition:background .5s,color .5s;position:relative;overflow:hidden}
 .mini__hero::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.14)}
 .mini__hero small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 .mini__hero b{display:block;font-size:24px;line-height:1.05;margin:6px 0 10px;font-family:var(--m-fonte);transition:font-family .3s}
-.mini__hero span{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:6px 12px;background:var(--m-sobre);color:var(--m-cor)}
+.mini__hero span{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:6px 12px;background:var(--m-sec);color:#111}
 .mini__lista{padding:0 14px;display:grid;gap:8px}
 .mini__item{display:flex;justify-content:space-between;align-items:center;border-radius:12px;padding:11px 12px;background:var(--m-cartao);font-size:12px;font-weight:600}
 .mini__item em{font-style:normal;opacity:.6;font-weight:500}
-.mini__extra{margin:10px 14px 0;border-radius:12px;padding:11px 12px;font-size:12px;font-weight:700;border:1.5px dashed var(--m-cor);color:var(--m-cor)}
+.mini__extra{margin:10px 14px 0;border-radius:12px;padding:11px 12px;font-size:12px;font-weight:700;border:1.5px dashed var(--m-sec);color:var(--m-texto)}
+.cor-barra{display:grid;grid-template-columns:120px 1fr 92px;gap:14px;align-items:center;margin-bottom:12px;font-size:14px;font-weight:600}
+.cor-barra input{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:999px;cursor:pointer;
+  background:linear-gradient(90deg,hsl(0 85% 50%),hsl(60 85% 50%),hsl(120 85% 45%),hsl(180 85% 45%),hsl(240 85% 55%),hsl(300 85% 50%),hsl(360 85% 50%));border:1px solid rgba(255,255,255,.15)}
+.cor-barra input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--polegar,#fff);border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.6)}
+.cor-barra input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--polegar,#fff);border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.6)}
+.cor-amostra{display:flex;align-items:center;gap:8px;font-family:ui-monospace,monospace;font-size:12px;color:var(--texto-2)}
+.cor-amostra::before{content:"";width:18px;height:18px;border-radius:6px;background:var(--amostra);border:1px solid rgba(255,255,255,.25)}
+@media (max-width:520px){.cor-barra{grid-template-columns:1fr 84px}.cor-barra label{grid-column:1/-1}}
 .outro{margin-top:12px}
 .outro input{width:100%;background:rgba(7,6,10,.6);border:1px solid var(--linha);border-radius:12px;color:var(--texto);padding:13px 14px;font:inherit;font-size:15px}
 .outro input:focus{outline:none;border-color:var(--ouro)}
@@ -208,7 +218,7 @@ main,header,footer{position:relative;z-index:1}
 .mini__seta{display:none}
 /* Elegante: centrado, serifado, cantos suaves, ornamento */
 .elegante .mini__hero{text-align:center;border-radius:22px;padding:26px 16px}
-.elegante .mini__orn{display:block;font-size:12px;opacity:.8;margin-bottom:6px}
+.elegante .mini__orn{display:block;font-size:12px;color:var(--m-sec);margin-bottom:6px}
 .elegante .mini__hero b{font-weight:600;font-style:italic;font-size:25px}
 .elegante .mini__item{border-radius:999px;background:transparent;border:1px solid var(--m-cartao)}
 .elegante .mini__item span{font-family:var(--m-fonte);font-size:13.5px}
@@ -222,7 +232,7 @@ main,header,footer{position:relative;z-index:1}
 .moderno .mini__hero span{border-radius:4px;padding:8px 12px}
 .moderno .mini__seta{display:inline;margin-left:8px}
 .moderno .mini__lista{grid-template-columns:1fr 1fr}
-.moderno .mini__item{flex-direction:column;align-items:flex-start;gap:6px;border-radius:6px;min-height:70px;padding:12px;border-left:3px solid var(--m-cor)}
+.moderno .mini__item{flex-direction:column;align-items:flex-start;gap:6px;border-radius:6px;min-height:70px;padding:12px;border-left:3px solid var(--m-sec)}
 .moderno .mini__item:last-child{grid-column:1/-1;min-height:0;flex-direction:row;justify-content:space-between;align-items:center}
 .moderno .mini__extra{border-radius:6px;border-style:solid}
 .moderno .mini__zap{border-radius:6px}
@@ -290,6 +300,7 @@ main,header,footer{position:relative;z-index:1}
 /* ---------- rodapé ---------- */
 .rodape{padding:70px 0 40px;border-top:1px solid var(--linha-2);margin-top:clamp(90px,12vw,150px)}
 .rodape__topo{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
+.rodape__logo{width:min(100%,420px);height:auto;margin:0 0 18px -10px}
 .rodape__lema{font-family:var(--titulo);font-style:italic;font-size:clamp(30px,4vw,52px);line-height:1.05;margin:0;max-width:16ch}
 .rodape__base{display:flex;justify-content:space-between;gap:12px 30px;flex-wrap:wrap;margin-top:50px;font-size:13px;color:var(--texto-2)}
 @media (max-width:640px){.rodape{padding-bottom:110px}}
@@ -359,8 +370,8 @@ window.PAO = {
 <header class="topo">
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="Porta Ad Omnia, início">
-      <span><span class="marca__nome">PORTA</span><small>Ad Omnia · sites que vendem</small></span>
       <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
+      <span class="marca__nome">PORTA AD OMNIA</span>
     </a>
     <nav class="menu" aria-label="Seções">
       <a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#monte">Monte seu site</a><a href="#sobre">Sobre</a>
@@ -387,14 +398,17 @@ window.PAO = {
       </div>
     </div>
     <div class="emblema" aria-hidden="true">
-      <div class="emblema__brilho"></div>
-      <svg class="emblema__anel" viewBox="0 0 400 400">
+      <div class="emblema__brilho camada" data-prof="10"></div>
+      <svg class="emblema__anel camada" data-prof="18" viewBox="0 0 400 400">
         <defs><path id="anel-txt" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0"/></defs>
         <text><textPath href="#anel-txt">PORTA · AD · OMNIA · SITES QUE VENDEM · PORTA · AD · OMNIA · SITES QUE VENDEM ·</textPath></text>
       </svg>
-      <svg class="emblema__marca" viewBox="0 0 64 64">
-        <circle class="em-o" cx="32" cy="32" r="27" fill="none" stroke="url(#lg-roxo2)" stroke-width="2.6"/>
-        <path class="em-a" d="M12 47 L32 6.5 L52 47 M19.6 33 H44.4" fill="none" stroke="url(#lg-ouro)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <svg class="emblema__marca camada" data-prof="30" viewBox="0 0 64 64">
+        <circle class="em-o" cx="32" cy="32" r="27" fill="none" stroke="url(#lg-roxo2)" stroke-width="3.4"/>
+      </svg>
+      <svg class="emblema__marca emblema__a camada" data-prof="55" viewBox="0 0 64 64">
+        <path d="M32 6 L53.5 49 H44.6 L40.7 41 H23.3 L19.4 49 H10.5 Z M32 20.5 L26.3 34 H37.7 Z" fill="url(#lg-metal)" fill-rule="evenodd" filter="url(#lg-escovado)"/>
+        <path class="em-a" d="M32 6 L53.5 49 H44.6 L40.7 41 H23.3 L19.4 49 H10.5 Z M32 20.5 L26.3 34 H37.7 Z" fill="none" stroke="#fff4cc" stroke-width=".4" stroke-opacity=".7"/>
       </svg>
       <div class="chip chip--1"><b>✓</b> Pedido chegou no WhatsApp</div>
       <div class="chip chip--2"><b>Pix</b> Sinal recebido</div>
@@ -453,7 +467,11 @@ window.PAO = {
       <div>
         <div class="grupo"><h3>Seu ramo</h3><div class="opcoes" data-grupo="ramo"></div>
           <div class="outro" data-outro hidden><label class="oculto" for="ramo-outro">Qual é o seu ramo?</label><input id="ramo-outro" data-ramo-outro maxlength="32" placeholder="Qual é o seu ramo? (ex.: clínica, academia, loja)"></div></div>
-        <div class="grupo"><h3>Cores</h3><div class="opcoes" data-grupo="cor"></div></div>
+        <div class="grupo"><h3>Cores</h3>
+          <div class="cor-barra"><label for="cor-1">Cor principal</label><input type="range" id="cor-1" min="0" max="360" value="330" data-cor="1"><span class="cor-amostra" data-amostra="1"></span></div>
+          <div class="cor-barra"><label for="cor-2">Cor secundária</label><input type="range" id="cor-2" min="0" max="360" value="45" data-cor="2"><span class="cor-amostra" data-amostra="2"></span></div>
+          <div class="opcoes" style="margin-top:10px"><button type="button" class="op" data-fundo="claro" aria-pressed="true">Fundo claro</button><button type="button" class="op" data-fundo="escuro" aria-pressed="false">Fundo escuro</button></div>
+        </div>
         <div class="grupo"><h3>Estilo</h3><div class="opcoes" data-grupo="estilo"></div></div>
         <div class="grupo"><h3>O site precisa…</h3>
           <label class="marcar"><input type="checkbox" data-quer="simulador"><span>Mostrar o preço na hora<small>Simulador ou montador de pedido</small></span></label>
@@ -584,8 +602,8 @@ window.PAO = {
 <footer class="rodape">
   <div class="wrap">
     <div class="rodape__topo">
-      <p class="rodape__lema"><span class="ouro">Porta ad omnia.</span> Uma porta para tudo.</p>
-      <a class="marca" href="#inicio" aria-label="Voltar ao início"><span><span class="marca__nome">PORTA</span><small>Ad Omnia · Renato Barreto</small></span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg></a>
+      <div><img class="rodape__logo" src="marca/padom.svg" alt="PAdOm · Porta Ad Omnia" width="640" height="260" loading="lazy"><p class="rodape__lema"><span class="ouro">Porta ad omnia.</span> Uma porta para tudo.</p></div>
+      <a class="marca" href="#inicio" aria-label="Voltar ao início"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg><span class="marca__nome">PORTA AD OMNIA</span></a>
     </div>
     <div class="rodape__base"><span>© <span data-ano></span> Porta Ad Omnia · Campinas, SP</span><span>Atendimento presencial em Campinas e região · online em todo o Brasil</span></div>
   </div>
@@ -606,11 +624,13 @@ window.PAO = {
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="lg-ouro" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#9c7a1e"/><stop offset=".5" stop-color="#f3e2a0"/><stop offset="1" stop-color="#b8922b"/></linearGradient>
-    <linearGradient id="lg-roxo2" x1="0" x2="1" y1="1" y2="0"><stop offset="0" stop-color="#4b1fa0"/><stop offset=".6" stop-color="#7b3fe4"/><stop offset="1" stop-color="#c7a6ff"/></linearGradient>
+    <linearGradient id="lg-roxo2" x1="0" x2="1" y1="1" y2="0"><stop offset="0" stop-color="#14032e"/><stop offset=".45" stop-color="#3b0d8a"/><stop offset=".8" stop-color="#6d28d9"/><stop offset="1" stop-color="#9f7aea"/></linearGradient>
+    <linearGradient id="lg-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4cc"/><stop offset=".2" stop-color="#e2bd55"/><stop offset=".42" stop-color="#9c7020"/><stop offset=".55" stop-color="#f7e09a"/><stop offset=".75" stop-color="#a77a1f"/><stop offset="1" stop-color="#e8c463"/></linearGradient>
+    <filter id="lg-escovado" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02 .9" numOctaves="2" seed="4" result="r"/><feColorMatrix in="r" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .4 0" result="riscos"/><feComposite in="riscos" in2="SourceGraphic" operator="in" result="tex"/><feBlend in="SourceGraphic" in2="tex" mode="overlay"/></filter>
   </defs>
   <symbol id="logo" viewBox="0 0 64 64">
-    <circle cx="32" cy="32" r="27" fill="none" stroke="url(#lg-roxo2)" stroke-width="4"/>
-    <path d="M32 6.5 L52 47 M32 6.5 L12 47 M19.6 33 H44.4" fill="none" stroke="url(#lg-ouro)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="32" cy="32" r="27" fill="none" stroke="url(#lg-roxo2)" stroke-width="4.4"/>
+    <path d="M32 6 L53.5 49 H44.6 L40.7 41 H23.3 L19.4 49 H10.5 Z M32 20.5 L26.3 34 H37.7 Z" fill="url(#lg-metal)" fill-rule="evenodd"/>
   </symbol>
   <symbol id="i-zap" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.46 9.48-9.46 2.53 0 4.91.99 6.7 2.78a9.4 9.4 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.52A11.32 11.32 0 0 0 12.04.64C5.76.64.66 5.74.65 12.01c0 2 .52 3.96 1.52 5.69L.56 23.6l6.04-1.58a11.36 11.36 0 0 0 5.43 1.38h.01c6.27 0 11.38-5.1 11.38-11.37 0-3.04-1.18-5.9-3.33-8.05z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 6h18v12H3z M3 7l9 6 9-6"/></symbol>
@@ -688,6 +708,7 @@ window.PAO = {
   function encaixa(){
     Object.entries(telas).forEach(([k, t]) => {
       const f = $("iframe", t); if (!f) return;
+      if (!t.clientWidth) return;
       const esc_ = t.clientWidth / LARG[k];
       f.style.width = LARG[k] + "px"; f.style.height = (t.clientHeight / esc_) + "px"; f.style.transform = `scale(${esc_})`;
     });
@@ -698,6 +719,7 @@ window.PAO = {
     $("[data-abrir-proj]").href = C.projetos[i].url;
     if (!portVisivel) return;
     Object.values(telas).forEach(t => {
+      if (!t.offsetParent) { t.innerHTML = ""; return; }   // no celular, só a moldura de celular
       t.innerHTML = `<iframe src="${C.projetos[i].url}" title="Prévia: ${esc(C.projetos[i].nome)}" loading="lazy" tabindex="-1"></iframe>`;
     });
     encaixa();
@@ -726,14 +748,25 @@ window.PAO = {
     { nome: "Terracota", cor: "#c4622d", fundo: "#fff8f2", texto: "#3b1d0e", cartao: "#fbe4d4", sobre: "#ffffff" }
   ];
   const ESTILOS = [ { nome: "Elegante", fonte: "'Cormorant Garamond', Georgia, serif" }, { nome: "Moderno", fonte: "Manrope, system-ui, sans-serif" } ];
-  const est = { ramo: 0, cor: 0, estilo: 0 };
-  const grupos = { ramo: RAMOS, cor: CORES, estilo: ESTILOS };
+  const est = { ramo: 0, estilo: 0, fundo: "claro" };
+  const grupos = { ramo: RAMOS, estilo: ESTILOS };
   Object.entries(grupos).forEach(([g, lista]) => {
     const box = $(`[data-grupo="${g}"]`);
     box.innerHTML = lista.map((x,i) => `<button type="button" class="op" data-v="${i}">${g === "cor" ? `<i style="background:${x.cor}"></i>` : ""}${esc(x.nome)}</button>`).join("");
     box.addEventListener("click", e => { const b = e.target.closest(".op"); if (!b) return; est[g] = Number(b.dataset.v); monta(); });
   });
   $$("[data-quer]").forEach(c => c.addEventListener("change", monta));
+  $$("[data-cor]").forEach(c => c.addEventListener("input", monta));
+  $$("[data-fundo]").forEach(b => b.addEventListener("click", () => { est.fundo = b.dataset.fundo; $$("[data-fundo]").forEach(x => x.setAttribute("aria-pressed", x === b)); monta(); }));
+  const hex = (h, s, l) => { s /= 100; l /= 100; const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); return "#" + [f(0), f(8), f(4)].map(x => Math.round(x * 255).toString(16).padStart(2, "0")).join(""); };
+  function cores(){
+    const h1 = Number($("#cor-1").value), h2 = Number($("#cor-2").value), escuro = est.fundo === "escuro";
+    const c1 = hex(h1, 72, 44), c2 = hex(h2, 80, 52);
+    [[1, c1], [2, c2]].forEach(([n, c]) => { $(`[data-amostra="${n}"]`).textContent = c.toUpperCase(); $(`[data-amostra="${n}"]`).style.setProperty("--amostra", c); $(`#cor-${n}`).style.setProperty("--polegar", c); });
+    return { cor: c1, sec: c2, nome: `${c1.toUpperCase()} e ${c2.toUpperCase()}`,
+      fundo: escuro ? hex(h1, 30, 7) : hex(h1, 60, 97), texto: escuro ? hex(h1, 20, 92) : hex(h1, 45, 14),
+      cartao: escuro ? hex(h1, 28, 14) : hex(h1, 70, 92), sobre: "#ffffff" };
+  }
   $("[data-ramo-outro]").addEventListener("input", monta);
   function pacote(){
     if ($("[data-quer='sistema']").checked) return C.planos.find(p => p.id === "sistema");
@@ -742,9 +775,9 @@ window.PAO = {
   }
   function monta(){
     Object.keys(grupos).forEach(g => $$(`[data-grupo="${g}"] .op`).forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.v) === est[g])));
-    const r = RAMOS[est.ramo], c = CORES[est.cor], s = ESTILOS[est.estilo], tela = $("[data-mini]");
+    const r = RAMOS[est.ramo], c = cores(), s = ESTILOS[est.estilo], tela = $("[data-mini]");
     tela.style.setProperty("--m-cor", c.cor); tela.style.setProperty("--m-fundo", c.fundo); tela.style.setProperty("--m-texto", c.texto);
-    tela.style.setProperty("--m-cartao", c.cartao); tela.style.setProperty("--m-sobre", c.sobre); tela.style.setProperty("--m-fonte", s.fonte);
+    tela.style.setProperty("--m-cartao", c.cartao); tela.style.setProperty("--m-sec", c.sec); tela.style.setProperty("--m-sobre", c.sobre); tela.style.setProperty("--m-fonte", s.fonte);
     $("[data-outro]").hidden = !r.outro;
     const ramoTxt = r.outro ? ($("[data-ramo-outro]").value.trim() || "Seu ramo") : r.nome;
     $("[data-mini-ramo]").textContent = ramoTxt;
@@ -764,7 +797,7 @@ window.PAO = {
   }
   monta();
   $("[data-enviar-monte]").addEventListener("click", () => {
-    const r = RAMOS[est.ramo], c = CORES[est.cor], s = ESTILOS[est.estilo], p = pacote();
+    const r = RAMOS[est.ramo], c = cores(), s = ESTILOS[est.estilo], p = pacote();
     const quer = [$("[data-quer='simulador']").checked && "mostrar o preço na hora", $("[data-quer='sistema']").checked && "agendar e receber pagamento sozinho"].filter(Boolean);
     const ramoMsg = r.outro ? ($("[data-ramo-outro]").value.trim() || "Outro") : r.nome;
     contatar([`Olá, ${C.nome.split(" ")[0]}! Montei um site no seu simulador:`, `• Ramo: ${ramoMsg}`, `• Cores: ${c.nome}`, `• Estilo: ${s.nome}`,
@@ -833,6 +866,7 @@ window.PAO = {
     .from(".hero .selo, .hero__texto, .hero__cta > *, .fato", { y: 24, opacity: 0, duration: .8, stagger: .06, ease: "power3.out" }, "-=.8")
     .to(".em-o", { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, "-=1.1")
     .to(".em-a", { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }, "-=.8")
+    .from(".emblema__a", { scale: .6, opacity: 0, duration: 1.2, ease: "expo.out", transformOrigin: "50% 50%" }, "-=1")
     .from(".emblema__anel", { opacity: 0, scale: .9, duration: 1.2, ease: "expo.out" }, "-=1.4")
     .from(".chip", { y: 30, opacity: 0, duration: .8, stagger: .15, ease: "back.out(1.6)" }, "-=.8");
   gsap.set(".abertura", { clipPath: "inset(0 0 0% 0)" });
@@ -841,10 +875,14 @@ window.PAO = {
   // anel de texto gira; chips flutuam; emblema inclina com o cursor
   gsap.to(".emblema__anel", { rotate: 360, duration: 40, ease: "none", repeat: -1, transformOrigin: "50% 50%" });
   $$(".chip").forEach((c, i) => gsap.to(c, { y: i % 2 ? 10 : -10, duration: 2.6 + i * .4, ease: "sine.inOut", repeat: -1, yoyo: true }));
-  const emb = $(".emblema");
-  const rx = gsap.quickTo(emb, "rotationY", { duration: .8, ease: "power3" }), ry = gsap.quickTo(emb, "rotationX", { duration: .8, ease: "power3" });
-  addEventListener("pointermove", e => { rx((e.clientX / innerWidth - .5) * 16); ry(-(e.clientY / innerHeight - .5) * 10); });
-  gsap.to(".emblema", { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  // paralaxe: cada camada se move numa profundidade diferente (mouse e rolagem)
+  $$(".emblema .camada").forEach(c => {
+    const d = Number(c.dataset.prof);
+    const qx = gsap.quickTo(c, "x", { duration: 1, ease: "power3" }), qy = gsap.quickTo(c, "y", { duration: 1, ease: "power3" });
+    addEventListener("pointermove", e => { qx((e.clientX / innerWidth - .5) * d); qy((e.clientY / innerHeight - .5) * d); });
+    gsap.to(c, { yPercent: -d * .5, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  });
+  if (matchMedia("(hover: none)").matches) $$(".emblema .camada").forEach(c => { const d = Number(c.dataset.prof); gsap.to(c, { x: d * .4, y: -d * .3, duration: 4, ease: "sine.inOut", repeat: -1, yoyo: true }); });
 
   // faixa
   const loop = gsap.fromTo("[data-faixa]", { xPercent: 0 }, { xPercent: -25, duration: 40, ease: "none", repeat: -1 });
