@@ -13,8 +13,8 @@
 <meta name="theme-color" content="#07060a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060a'/%3E%3Cpath d='M16 56V30a16 16 0 0 1 32 0v26' fill='none' stroke='%23d4af37' stroke-width='4'/%3E%3Cpath d='M23 56V31a9 9 0 0 1 18 0v25z' fill='%237b3fe4'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%237b3fe4' stroke-width='4'/%3E%3Cpath d='M32 10 L49 46 M32 10 L15 46 M21.5 34 H42.5' fill='none' stroke='%23d4af37' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 /* =========================================================
    PORTA AD OMNIA — identidade: preto, roxo e dourado
@@ -27,6 +27,7 @@
   --gradiente-ouro:linear-gradient(100deg,#9c7a1e 0%,#d4af37 30%,#f3e2a0 50%,#d4af37 70%,#9c7a1e 100%);
   --titulo:"Cormorant Garamond", Georgia, serif;
   --corpo:"Manrope", system-ui, sans-serif;
+  --marca:"Sora", "Manrope", system-ui, sans-serif;
   --raio:16px;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -69,12 +70,11 @@ main,header,footer{position:relative;z-index:1}
 .btn svg{width:18px;height:18px}
 
 /* ---------- abertura: a porta se abre ---------- */
-.abertura{position:fixed;inset:0;z-index:100;display:flex;pointer-events:none}
-.abertura__folha{flex:1;background:var(--preto);position:relative}
-.abertura__folha::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:var(--gradiente-ouro)}
-.abertura__folha--esq::after{right:0}.abertura__folha--dir::after{left:0}
-.abertura__luz{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--roxo-claro);box-shadow:0 0 60px 20px rgba(123,63,228,.8);opacity:0}
-.abertura__marca{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font-family:var(--titulo);font-size:clamp(28px,5vw,44px);letter-spacing:.3em;text-transform:uppercase;white-space:nowrap}
+.abertura{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--preto);pointer-events:none}
+.abertura__marca{display:grid;justify-items:center;gap:22px}
+.abertura__marca svg{width:110px;height:110px;overflow:visible}
+.abertura__nome{font-family:var(--marca);font-weight:800;font-size:clamp(20px,3vw,28px);letter-spacing:.36em;color:var(--ouro);white-space:nowrap}
+.abertura__nome em{font-style:normal;font-weight:600;color:var(--texto-2);letter-spacing:.3em}
 .sem-js .abertura{display:none}
 
 /* ---------- topo ---------- */
@@ -82,16 +82,16 @@ main,header,footer{position:relative;z-index:1}
 .topo.rolou{background:rgba(7,6,10,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--linha-2)}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
 .marca{display:flex;align-items:center;gap:12px;text-decoration:none}
-.marca svg{width:38px;height:38px}
-.marca span{font-family:var(--titulo);font-weight:600;font-size:21px;letter-spacing:.16em;text-transform:uppercase;line-height:1}
-.marca small{display:block;font-family:var(--corpo);font-size:10px;letter-spacing:.24em;color:var(--texto-2);margin-top:4px}
+.marca__nome{display:block;font-family:var(--marca);font-weight:800;font-size:22px;letter-spacing:.2em;line-height:1;background:var(--gradiente-ouro);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.marca svg{width:34px;height:34px}
+.marca small{display:block;font-family:var(--corpo);font-size:10px;letter-spacing:.24em;color:var(--texto-2);margin-top:5px}
 .menu{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:600}
 .menu a{text-decoration:none;color:var(--texto-2);transition:color .2s}
 .menu a:hover{color:var(--texto)}
 .menu .btn{padding:11px 20px;color:var(--texto)}
 @media (max-width:900px){.menu a:not(.btn){display:none}}
 .menu .btn{white-space:nowrap}
-@media (max-width:520px){.marca span{font-size:16px;letter-spacing:.1em;white-space:nowrap}.marca small{display:none}.marca svg{width:32px;height:32px}.menu .btn{padding:9px 14px;font-size:13px}}
+@media (max-width:520px){.marca__nome{font-size:18px;letter-spacing:.16em}.marca small{display:none}.marca svg{width:28px;height:28px}.menu .btn{padding:9px 14px;font-size:13px}}
 
 /* ---------- hero ---------- */
 .hero{min-height:100svh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:clamp(20px,4vw,60px);padding-top:110px;padding-bottom:60px}
@@ -103,20 +103,15 @@ main,header,footer{position:relative;z-index:1}
 .hero__fatos{display:flex;gap:clamp(20px,4vw,48px);margin-top:54px;flex-wrap:wrap}
 .fato b{display:block;font-family:var(--titulo);font-size:clamp(34px,3.4vw,46px);line-height:1;font-weight:600}
 .fato > span{font-size:13px;color:var(--texto-2)}
-.porta{position:relative;aspect-ratio:3/4;width:min(100%,440px);margin-inline:auto;perspective:1200px}
-.porta svg.arco{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.porta__vao{position:absolute;left:14%;right:14%;top:12%;bottom:4%;border-radius:999px 999px 0 0;overflow:hidden;
-  background:radial-gradient(ellipse at 50% 60%,#c7a6ff 0%,#7b3fe4 28%,#2a1150 62%,#07060a 100%)}
-.porta__vao::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 100%,rgba(243,226,160,.35),transparent 55%)}
-.porta__folha{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(180deg,#1b1724,#0d0b12);border:1px solid rgba(212,175,55,.35);transform-style:preserve-3d;backface-visibility:hidden}
-.porta__folha--e{left:0;transform-origin:left center;border-radius:999px 0 0 0}
-.porta__folha--d{right:0;transform-origin:right center;border-radius:0 999px 0 0}
-.porta__folha::before{content:"";position:absolute;inset:14% 18% 8%;border:1px solid rgba(212,175,55,.25);border-radius:inherit}
-.porta__folha--e::after,.porta__folha--d::after{content:"";position:absolute;top:56%;width:6px;height:26px;border-radius:4px;background:var(--gradiente-ouro)}
-.porta__folha--e::after{right:12px}.porta__folha--d::after{left:12px}
-.particula{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--ouro-claro);box-shadow:0 0 10px var(--ouro);opacity:0}
-.porta__chao{position:absolute;left:-10%;right:-10%;bottom:-8%;height:16%;background:radial-gradient(ellipse at 50% 0%,rgba(123,63,228,.45),transparent 70%);filter:blur(6px)}
-@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:96px;gap:8px}.porta{width:min(46%,220px);order:-1;margin-bottom:4px}}
+.emblema{position:relative;aspect-ratio:1;width:min(100%,460px);margin-inline:auto;display:grid;place-items:center;will-change:transform}
+.emblema__brilho{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(123,63,228,.55),rgba(123,63,228,0) 70%);filter:blur(10px)}
+.emblema__anel{position:absolute;inset:0;width:100%;height:100%}
+.emblema__anel text{font-family:var(--marca);font-weight:600;font-size:15px;letter-spacing:.32em;fill:rgba(212,175,55,.75)}
+.emblema__marca{position:relative;width:52%;height:52%;overflow:visible;filter:drop-shadow(0 0 24px rgba(123,63,228,.55))}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:13px;font-weight:600;padding:10px 14px;border-radius:14px;background:rgba(23,20,31,.72);border:1px solid var(--linha-2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.chip b{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:8px;background:rgba(212,175,55,.14);color:var(--ouro);font-size:12px}
+.chip--1{left:-6%;top:16%}.chip--2{right:-8%;top:44%}.chip--3{left:2%;bottom:10%}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:96px;gap:8px}.emblema{width:min(62%,250px);order:-1;margin-bottom:4px}.chip{display:none}}
 
 /* ---------- faixa de ramos ---------- */
 .faixa{border-block:1px solid var(--linha-2);padding:22px 0;overflow:hidden;background:var(--preto-2)}
@@ -206,6 +201,31 @@ main,header,footer{position:relative;z-index:1}
 .mini__item{display:flex;justify-content:space-between;align-items:center;border-radius:12px;padding:11px 12px;background:var(--m-cartao);font-size:12px;font-weight:600}
 .mini__item em{font-style:normal;opacity:.6;font-weight:500}
 .mini__extra{margin:10px 14px 0;border-radius:12px;padding:11px 12px;font-size:12px;font-weight:700;border:1.5px dashed var(--m-cor);color:var(--m-cor)}
+.outro{margin-top:12px}
+.outro input{width:100%;background:rgba(7,6,10,.6);border:1px solid var(--linha);border-radius:12px;color:var(--texto);padding:13px 14px;font:inherit;font-size:15px}
+.outro input:focus{outline:none;border-color:var(--ouro)}
+.mini__orn,.mini__seta,.mini__hero span em{font-style:normal}
+.mini__seta{display:none}
+/* Elegante: centrado, serifado, cantos suaves, ornamento */
+.elegante .mini__hero{text-align:center;border-radius:22px;padding:26px 16px}
+.elegante .mini__orn{display:block;font-size:12px;opacity:.8;margin-bottom:6px}
+.elegante .mini__hero b{font-weight:600;font-style:italic;font-size:25px}
+.elegante .mini__item{border-radius:999px;background:transparent;border:1px solid var(--m-cartao)}
+.elegante .mini__item span{font-family:var(--m-fonte);font-size:13.5px}
+/* Moderno: à esquerda, sem serifa pesada, cantos retos, grade de blocos */
+.moderno .mini__orn{display:none}
+.moderno .mini__topo{text-transform:uppercase;letter-spacing:.12em;font-size:10px}
+.moderno .mini__hero{border-radius:6px;padding:22px 16px 18px;background:linear-gradient(135deg,var(--m-cor),color-mix(in srgb,var(--m-cor) 40%,#000))}
+.moderno .mini__hero::after{border-radius:0;width:140px;height:140px;right:-50px;top:-60px;transform:rotate(25deg);background:rgba(255,255,255,.1)}
+.moderno .mini__hero small{display:inline-block;background:rgba(255,255,255,.18);border-radius:4px;padding:3px 7px;letter-spacing:.1em}
+.moderno .mini__hero b{font-weight:800;letter-spacing:-.03em;font-size:27px;line-height:1}
+.moderno .mini__hero span{border-radius:4px;padding:8px 12px}
+.moderno .mini__seta{display:inline;margin-left:8px}
+.moderno .mini__lista{grid-template-columns:1fr 1fr}
+.moderno .mini__item{flex-direction:column;align-items:flex-start;gap:6px;border-radius:6px;min-height:70px;padding:12px;border-left:3px solid var(--m-cor)}
+.moderno .mini__item:last-child{grid-column:1/-1;min-height:0;flex-direction:row;justify-content:space-between;align-items:center}
+.moderno .mini__extra{border-radius:6px;border-style:solid}
+.moderno .mini__zap{border-radius:6px}
 .mini__zap{margin:auto 14px 14px;border-radius:999px;padding:12px;text-align:center;font-size:12px;font-weight:800;background:#25d366;color:#05310f}
 .resultado{margin-top:26px;border:1px solid var(--linha);border-radius:18px;padding:22px;background:rgba(212,175,55,.05)}
 .resultado small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--texto-2)}
@@ -229,10 +249,10 @@ main,header,footer{position:relative;z-index:1}
 .sobre{display:grid;grid-template-columns:380px 1fr;gap:clamp(30px,6vw,90px);align-items:center}
 @media (max-width:900px){.sobre{grid-template-columns:1fr}}
 .retrato{position:relative;aspect-ratio:4/5;width:min(100%,380px);margin-inline:auto}
-.retrato__arco{position:absolute;inset:0;border-radius:999px 999px 18px 18px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#3a1d6e,#120c1d 70%);border:1px solid var(--linha)}
+.retrato__arco{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#3a1d6e,#120c1d 70%);border:1px solid var(--linha)}
 .retrato__arco img{width:100%;height:100%;object-fit:cover}
 .retrato__iniciais{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--titulo);font-size:120px;font-weight:600}
-.retrato__moldura{position:absolute;inset:-14px;border-radius:999px 999px 26px 26px;border:1px solid var(--ouro);opacity:.5}
+.retrato__moldura{position:absolute;inset:-14px;border-radius:32px;border:1px solid var(--ouro);opacity:.5}
 .sobre p{color:var(--texto-2);margin:0 0 18px;max-width:60ch}
 .sobre p strong{color:var(--texto)}
 .atende{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
@@ -328,10 +348,10 @@ window.PAO = {
 </script>
 
 <div class="abertura" aria-hidden="true">
-  <div class="abertura__folha abertura__folha--esq"></div>
-  <div class="abertura__folha abertura__folha--dir"></div>
-  <div class="abertura__luz"></div>
-  <div class="abertura__marca"><span class="ouro">Porta Ad Omnia</span></div>
+  <div class="abertura__marca">
+    <svg viewBox="0 0 64 64"><circle class="ab-o" cx="32" cy="32" r="27" fill="none" stroke="#7b3fe4" stroke-width="2.4"/><path class="ab-a" d="M12 47 L32 6.5 L52 47 M19.6 33 H44.4" fill="none" stroke="#d4af37" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="abertura__nome">PORTA <em>AD OMNIA</em></span>
+  </div>
 </div>
 <div class="luz" aria-hidden="true"></div>
 <div class="grao" aria-hidden="true"></div>
@@ -339,8 +359,8 @@ window.PAO = {
 <header class="topo">
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="Porta Ad Omnia, início">
+      <span><span class="marca__nome">PORTA</span><small>Ad Omnia · sites que vendem</small></span>
       <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-      <span>Porta Ad Omnia<small>Sites que vendem</small></span>
     </a>
     <nav class="menu" aria-label="Seções">
       <a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#monte">Monte seu site</a><a href="#sobre">Sobre</a>
@@ -366,18 +386,19 @@ window.PAO = {
         <div class="fato"><b><span data-conta="100">0</span>%</b><span>pensado para o celular</span></div>
       </div>
     </div>
-    <div class="porta" aria-hidden="true">
-      <div class="porta__chao"></div>
-      <div class="porta__vao">
-        <div class="porta__folha porta__folha--e"></div>
-        <div class="porta__folha porta__folha--d"></div>
-      </div>
-      <svg class="arco" viewBox="0 0 300 400">
-        <defs><linearGradient id="g-ouro" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#9c7a1e"/><stop offset=".45" stop-color="#f3e2a0"/><stop offset="1" stop-color="#9c7a1e"/></linearGradient></defs>
-        <path class="arco__linha" d="M30 396 V170 A120 120 0 0 1 270 170 V396" fill="none" stroke="url(#g-ouro)" stroke-width="3"/>
-        <path class="arco__linha" d="M12 396 V164 A138 138 0 0 1 288 164 V396" fill="none" stroke="url(#g-ouro)" stroke-width="1" opacity=".5"/>
-        <path d="M150 14 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z" fill="url(#g-ouro)" class="estrela"/>
+    <div class="emblema" aria-hidden="true">
+      <div class="emblema__brilho"></div>
+      <svg class="emblema__anel" viewBox="0 0 400 400">
+        <defs><path id="anel-txt" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0"/></defs>
+        <text><textPath href="#anel-txt">PORTA · AD · OMNIA · SITES QUE VENDEM · PORTA · AD · OMNIA · SITES QUE VENDEM ·</textPath></text>
       </svg>
+      <svg class="emblema__marca" viewBox="0 0 64 64">
+        <circle class="em-o" cx="32" cy="32" r="27" fill="none" stroke="url(#lg-roxo2)" stroke-width="2.6"/>
+        <path class="em-a" d="M12 47 L32 6.5 L52 47 M19.6 33 H44.4" fill="none" stroke="url(#lg-ouro)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="chip chip--1"><b>✓</b> Pedido chegou no WhatsApp</div>
+      <div class="chip chip--2"><b>Pix</b> Sinal recebido</div>
+      <div class="chip chip--3"><b>14h</b> Novo agendamento</div>
     </div>
   </section>
 
@@ -430,7 +451,8 @@ window.PAO = {
     <p class="lead">Escolha o ramo, as cores e o que o site precisa fazer. A prévia muda na hora e eu te digo qual pacote combina.</p>
     <div class="monte">
       <div>
-        <div class="grupo"><h3>Seu ramo</h3><div class="opcoes" data-grupo="ramo"></div></div>
+        <div class="grupo"><h3>Seu ramo</h3><div class="opcoes" data-grupo="ramo"></div>
+          <div class="outro" data-outro hidden><label class="oculto" for="ramo-outro">Qual é o seu ramo?</label><input id="ramo-outro" data-ramo-outro maxlength="32" placeholder="Qual é o seu ramo? (ex.: clínica, academia, loja)"></div></div>
         <div class="grupo"><h3>Cores</h3><div class="opcoes" data-grupo="cor"></div></div>
         <div class="grupo"><h3>Estilo</h3><div class="opcoes" data-grupo="estilo"></div></div>
         <div class="grupo"><h3>O site precisa…</h3>
@@ -447,7 +469,7 @@ window.PAO = {
       <div class="mini" aria-label="Prévia do site montado">
         <div class="mini__cel"><div class="mini__tela" data-mini>
           <div class="mini__topo"><span data-mini-nome>Seu Negócio</span><span>☰</span></div>
-          <div class="mini__hero"><small data-mini-ramo>Confeitaria</small><b data-mini-titulo>Bolos que viram lembrança</b><span>Pedir agora</span></div>
+          <div class="mini__hero"><i class="mini__orn">✦</i><small data-mini-ramo>Confeitaria</small><b data-mini-titulo>Bolos que viram lembrança</b><span><em data-mini-botao>Pedir agora</em><i class="mini__seta">→</i></span></div>
           <div class="mini__lista" data-mini-lista></div>
           <div class="mini__extra" data-mini-extra hidden></div>
           <div class="mini__zap">Chamar no WhatsApp</div>
@@ -563,7 +585,7 @@ window.PAO = {
   <div class="wrap">
     <div class="rodape__topo">
       <p class="rodape__lema"><span class="ouro">Porta ad omnia.</span> Uma porta para tudo.</p>
-      <a class="marca" href="#inicio" aria-label="Voltar ao início"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg><span>Porta Ad Omnia<small>Renato Barreto</small></span></a>
+      <a class="marca" href="#inicio" aria-label="Voltar ao início"><span><span class="marca__nome">PORTA</span><small>Ad Omnia · Renato Barreto</small></span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg></a>
     </div>
     <div class="rodape__base"><span>© <span data-ano></span> Porta Ad Omnia · Campinas, SP</span><span>Atendimento presencial em Campinas e região · online em todo o Brasil</span></div>
   </div>
@@ -584,13 +606,11 @@ window.PAO = {
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="lg-ouro" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#9c7a1e"/><stop offset=".5" stop-color="#f3e2a0"/><stop offset="1" stop-color="#b8922b"/></linearGradient>
-    <radialGradient id="lg-roxo" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#c7a6ff"/><stop offset=".5" stop-color="#7b3fe4"/><stop offset="1" stop-color="#2a1150"/></radialGradient>
+    <linearGradient id="lg-roxo2" x1="0" x2="1" y1="1" y2="0"><stop offset="0" stop-color="#4b1fa0"/><stop offset=".6" stop-color="#7b3fe4"/><stop offset="1" stop-color="#c7a6ff"/></linearGradient>
   </defs>
   <symbol id="logo" viewBox="0 0 64 64">
-    <path d="M12 58V28a20 20 0 0 1 40 0v30" fill="none" stroke="url(#lg-ouro)" stroke-width="3.2"/>
-    <path d="M20 58V29a12 12 0 0 1 24 0v29z" fill="url(#lg-roxo)"/>
-    <path d="M32 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="url(#lg-ouro)"/>
-    <path d="M6 58h52" stroke="url(#lg-ouro)" stroke-width="2.4"/>
+    <circle cx="32" cy="32" r="27" fill="none" stroke="url(#lg-roxo2)" stroke-width="4"/>
+    <path d="M32 6.5 L52 47 M32 6.5 L12 47 M19.6 33 H44.4" fill="none" stroke="url(#lg-ouro)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
   <symbol id="i-zap" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.46 9.48-9.46 2.53 0 4.91.99 6.7 2.78a9.4 9.4 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.52A11.32 11.32 0 0 0 12.04.64C5.76.64.66 5.74.65 12.01c0 2 .52 3.96 1.52 5.69L.56 23.6l6.04-1.58a11.36 11.36 0 0 0 5.43 1.38h.01c6.27 0 11.38-5.1 11.38-11.37 0-3.04-1.18-5.9-3.33-8.05z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 6h18v12H3z M3 7l9 6 9-6"/></symbol>
@@ -654,6 +674,9 @@ window.PAO = {
   }));
 
   /* ---------- portfólio: computador + celular ---------- */
+  // exemplos ficam no endereço antigo; no novo domínio, o link é absoluto
+  const BASE = /renatomatosbr|127\.0\.0\.1|localhost/.test(location.hostname) ? "" : "https://renatomatosbr-portaadomnia.github.io/";
+  C.projetos.forEach(p => { if (!/^https?:/.test(p.url)) p.url = BASE + p.url; });
   const telas = { pc: $("[data-tela='pc']"), cel: $("[data-tela='cel']") };
   const LARG = { pc: 1280, cel: 390 };
   let projAtual = 0, portVisivel = false;
@@ -692,7 +715,8 @@ window.PAO = {
     { nome: "Beleza", titulo: "Cílios e sobrancelhas sob medida", itens: [["Extensão de cílios","R$ 150"],["Design de sobrancelha","R$ 45"],["Manutenção","R$ 90"]], acao: "Simular meu procedimento" },
     { nome: "Tatuagem", titulo: "Sua ideia na pele", itens: [["Fineline","a partir de R$ 250"],["Blackwork","a partir de R$ 350"],["Flash day","preço fechado"]], acao: "Fazer orçamento" },
     { nome: "Oficina", titulo: "Seu carro em boas mãos", itens: [["Revisão","sob orçamento"],["Freios","sob orçamento"],["Troca de óleo","a partir de R$ 150"]], acao: "Pedir orçamento" },
-    { nome: "Salão", titulo: "Seu cabelo do jeito que você quer", itens: [["Corte","a partir de R$ 60"],["Coloração","a partir de R$ 180"],["Escova","R$ 50"]], acao: "Ver horários" }
+    { nome: "Salão", titulo: "Seu cabelo do jeito que você quer", itens: [["Corte","a partir de R$ 60"],["Coloração","a partir de R$ 180"],["Escova","R$ 50"]], acao: "Ver horários" },
+    { nome: "Outro", outro: true, titulo: "", itens: [["Serviço principal","a partir de R$ —"],["Outro serviço","sob consulta"],["Orçamento","pelo WhatsApp"]], acao: "Pedir orçamento" }
   ];
   const CORES = [
     { nome: "Rosé", cor: "#c2185b", fundo: "#fff5f8", texto: "#3a1020", cartao: "#ffe3ec", sobre: "#ffffff" },
@@ -710,6 +734,7 @@ window.PAO = {
     box.addEventListener("click", e => { const b = e.target.closest(".op"); if (!b) return; est[g] = Number(b.dataset.v); monta(); });
   });
   $$("[data-quer]").forEach(c => c.addEventListener("change", monta));
+  $("[data-ramo-outro]").addEventListener("input", monta);
   function pacote(){
     if ($("[data-quer='sistema']").checked) return C.planos.find(p => p.id === "sistema");
     if ($("[data-quer='simulador']").checked) return C.planos.find(p => p.id === "completo");
@@ -720,7 +745,13 @@ window.PAO = {
     const r = RAMOS[est.ramo], c = CORES[est.cor], s = ESTILOS[est.estilo], tela = $("[data-mini]");
     tela.style.setProperty("--m-cor", c.cor); tela.style.setProperty("--m-fundo", c.fundo); tela.style.setProperty("--m-texto", c.texto);
     tela.style.setProperty("--m-cartao", c.cartao); tela.style.setProperty("--m-sobre", c.sobre); tela.style.setProperty("--m-fonte", s.fonte);
-    $("[data-mini-ramo]").textContent = r.nome; $("[data-mini-titulo]").textContent = r.titulo; 
+    $("[data-outro]").hidden = !r.outro;
+    const ramoTxt = r.outro ? ($("[data-ramo-outro]").value.trim() || "Seu ramo") : r.nome;
+    $("[data-mini-ramo]").textContent = ramoTxt;
+    $("[data-mini-titulo]").textContent = r.outro ? ($("[data-ramo-outro]").value.trim() ? `${ramoTxt} com atendimento de primeira` : "Seu negócio na internet") : r.titulo;
+    tela.classList.toggle("moderno", s.nome === "Moderno"); tela.classList.toggle("elegante", s.nome === "Elegante");
+    $("[data-mini-botao]").textContent = s.nome === "Moderno" ? r.acao : "Pedir agora";
+
     $("[data-mini-lista]").innerHTML = r.itens.map(([a,b]) => `<div class="mini__item"><span>${esc(a)}</span><em>${esc(b)}</em></div>`).join("");
     const extra = $("[data-mini-extra]");
     const sis = $("[data-quer='sistema']").checked, sim = $("[data-quer='simulador']").checked;
@@ -729,13 +760,14 @@ window.PAO = {
     const p = pacote();
     $("[data-indicado]").textContent = p.nome + (p.preco.startsWith("R$") ? ` · a partir de ${p.preco}` : "");
     $("[data-indicado-texto]").textContent = p.para;
-    if (temGSAP && !reduz) gsap.fromTo(".mini__hero, .mini__item, .mini__extra", { y: 10, opacity: .3 }, { y: 0, opacity: 1, duration: .45, stagger: .04, ease: "power2.out", overwrite: true });
+    if (temGSAP && !reduz && document.activeElement !== $("[data-ramo-outro]")) gsap.fromTo(".mini__hero, .mini__item, .mini__extra", { y: 10, opacity: .3 }, { y: 0, opacity: 1, duration: .45, stagger: .04, ease: "power2.out", overwrite: true });
   }
   monta();
   $("[data-enviar-monte]").addEventListener("click", () => {
     const r = RAMOS[est.ramo], c = CORES[est.cor], s = ESTILOS[est.estilo], p = pacote();
     const quer = [$("[data-quer='simulador']").checked && "mostrar o preço na hora", $("[data-quer='sistema']").checked && "agendar e receber pagamento sozinho"].filter(Boolean);
-    contatar([`Olá, ${C.nome.split(" ")[0]}! Montei um site no seu simulador:`, `• Ramo: ${r.nome}`, `• Cores: ${c.nome}`, `• Estilo: ${s.nome}`,
+    const ramoMsg = r.outro ? ($("[data-ramo-outro]").value.trim() || "Outro") : r.nome;
+    contatar([`Olá, ${C.nome.split(" ")[0]}! Montei um site no seu simulador:`, `• Ramo: ${ramoMsg}`, `• Cores: ${c.nome}`, `• Estilo: ${s.nome}`,
       quer.length ? `• Precisa: ${quer.join(" e ")}` : "", `• Pacote indicado: ${p.nome}`, ``, `Podemos conversar?`].filter(x => x !== "").join("\n"), p.nome);
   });
 
@@ -769,7 +801,6 @@ window.PAO = {
   if (!temGSAP || reduz){
     const a = $(".abertura"); if (a) a.remove();
     $$("[data-conta]").forEach(e => e.textContent = e.dataset.conta);
-    $$(".porta__folha").forEach(f => f.style.transform = f.classList.contains("porta__folha--e") ? "rotateY(-75deg)" : "rotateY(75deg)");
     return;
   }
 
@@ -790,35 +821,30 @@ window.PAO = {
   const lx = gsap.quickTo(luz, "x", { duration: 1.2, ease: "power3" }), ly = gsap.quickTo(luz, "y", { duration: 1.2, ease: "power3" });
   addEventListener("pointermove", e => { lx(e.clientX); ly(e.clientY); });
 
-  // abertura: as folhas da porta se afastam
+  // abertura: o monograma se desenha e a cortina sobe
+  ["ab-o","ab-a","em-o","em-a"].forEach(c => { const el = $("." + c); const L = el.getTotalLength(); gsap.set(el, { strokeDasharray: L, strokeDashoffset: L }); });
   const tl = gsap.timeline();
-  tl.from(".abertura__marca", { opacity: 0, letterSpacing: ".6em", duration: .9, ease: "power2.out" })
-    .to(".abertura__luz", { opacity: 1, duration: .25 }, "+=.15")
-    .to(".abertura__marca", { opacity: 0, duration: .3 }, "<")
-    .to(".abertura__folha--esq", { xPercent: -100, duration: 1.1, ease: "expo.inOut" }, "+=.05")
-    .to(".abertura__folha--dir", { xPercent: 100, duration: 1.1, ease: "expo.inOut" }, "<")
-    .to(".abertura__luz", { opacity: 0, scaleX: 30, duration: .8 }, "<.2")
+  tl.to(".ab-o", { strokeDashoffset: 0, duration: .9, ease: "power2.inOut" })
+    .to(".ab-a", { strokeDashoffset: 0, duration: .8, ease: "power2.inOut" }, "-=.4")
+    .from(".abertura__nome", { opacity: 0, letterSpacing: ".6em", duration: .7, ease: "power2.out" }, "-=.5")
+    .to(".abertura", { clipPath: "inset(0 0 100% 0)", duration: .9, ease: "expo.inOut" }, "+=.25")
     .set(".abertura", { display: "none" })
-    .from(".hero h1 .l > span", { yPercent: 110, duration: 1.1, ease: "expo.out", stagger: .1 }, "-=.7")
+    .from(".hero h1 .l > span", { yPercent: 110, duration: 1.1, ease: "expo.out", stagger: .1 }, "-=.45")
     .from(".hero .selo, .hero__texto, .hero__cta > *, .fato", { y: 24, opacity: 0, duration: .8, stagger: .06, ease: "power3.out" }, "-=.8")
-    .fromTo(".arco__linha", { strokeDasharray: 1200, strokeDashoffset: 1200 }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" }, "-=1.2")
-    .to(".porta__folha--e", { rotateY: -78, duration: 1.8, ease: "expo.inOut" }, "-=1")
-    .to(".porta__folha--d", { rotateY: 78, duration: 1.8, ease: "expo.inOut" }, "<")
-    .from(".estrela", { scale: 0, rotate: -180, transformOrigin: "150px 32px", duration: 1, ease: "back.out(2)" }, "-=1.2");
+    .to(".em-o", { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, "-=1.1")
+    .to(".em-a", { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }, "-=.8")
+    .from(".emblema__anel", { opacity: 0, scale: .9, duration: 1.2, ease: "expo.out" }, "-=1.4")
+    .from(".chip", { y: 30, opacity: 0, duration: .8, stagger: .15, ease: "back.out(1.6)" }, "-=.8");
+  gsap.set(".abertura", { clipPath: "inset(0 0 0% 0)" });
   $$("[data-conta]").forEach(e => { const alvo = Number(e.dataset.conta), o = { v: 0 }; tl.to(o, { v: alvo, duration: 1.4, ease: "power2.out", onUpdate: () => e.textContent = Math.round(o.v) }, "-=1.4"); });
 
-  // partículas douradas saindo da porta
-  const vao = $(".porta__vao");
-  for (let i = 0; i < 16; i++){
-    const p = document.createElement("i"); p.className = "particula"; vao.appendChild(p);
-    gsap.set(p, { left: gsap.utils.random(20, 80) + "%", top: "100%", opacity: 0 });
-    gsap.to(p, { keyframes: { top: ["100%", gsap.utils.random(-10, 40) + "%"], x: [0, gsap.utils.random(-30, 30)], opacity: [0, 1, 0] }, duration: gsap.utils.random(3, 6), repeat: -1, delay: 3 + gsap.utils.random(0, 4), ease: "sine.out" });
-  }
-  // a porta inclina com o cursor
-  const porta = $(".porta");
-  const rx = gsap.quickTo(porta, "rotationY", { duration: .8, ease: "power3" }), ry = gsap.quickTo(porta, "rotationX", { duration: .8, ease: "power3" });
-  addEventListener("pointermove", e => { rx((e.clientX / innerWidth - .5) * 12); ry(-(e.clientY / innerHeight - .5) * 8); });
-  gsap.to(".porta", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  // anel de texto gira; chips flutuam; emblema inclina com o cursor
+  gsap.to(".emblema__anel", { rotate: 360, duration: 40, ease: "none", repeat: -1, transformOrigin: "50% 50%" });
+  $$(".chip").forEach((c, i) => gsap.to(c, { y: i % 2 ? 10 : -10, duration: 2.6 + i * .4, ease: "sine.inOut", repeat: -1, yoyo: true }));
+  const emb = $(".emblema");
+  const rx = gsap.quickTo(emb, "rotationY", { duration: .8, ease: "power3" }), ry = gsap.quickTo(emb, "rotationX", { duration: .8, ease: "power3" });
+  addEventListener("pointermove", e => { rx((e.clientX / innerWidth - .5) * 16); ry(-(e.clientY / innerHeight - .5) * 10); });
+  gsap.to(".emblema", { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
   // faixa
   const loop = gsap.fromTo("[data-faixa]", { xPercent: 0 }, { xPercent: -25, duration: 40, ease: "none", repeat: -1 });
